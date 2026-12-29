@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #16222B;
+    background-color: #FFFBF5;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-hover-highlight {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.card-hover-highlight:hover,
+.card-hover-highlight:focus-within {
+  background-color: #FFF0E5;
+  border-color: #E45119;
+  box-shadow: 0 0 0 2px rgb(228 81 25 / 12%), 0 10px 24px rgb(228 81 25 / 10%);
+}
+
+.card-hover-highlight-icon {
+  transition: box-shadow 200ms ease;
+}
+
+.card-hover-highlight:hover .card-hover-highlight-icon,
+.card-hover-highlight:focus-within .card-hover-highlight-icon {
+  box-shadow: 0 0 0 4px rgb(228 81 25 / 15%);
+}
+
+.card-hover-highlight-dark:hover .card-hover-highlight-icon,
+.card-hover-highlight-dark:focus-within .card-hover-highlight-icon {
+  box-shadow: 0 0 0 4px rgb(255 138 75 / 20%);
+}
+
+.card-hover-highlight-title {
+  transition: color 200ms ease;
+}
+
+.card-hover-highlight:hover .card-hover-highlight-title,
+.card-hover-highlight:focus-within .card-hover-highlight-title {
+  color: #A94825;
+}
+
+.card-hover-highlight-dark {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.card-hover-highlight-dark:hover,
+.card-hover-highlight-dark:focus-within {
+  background-color: #202C3A;
+  border-color: #FF8A4B;
+  box-shadow: 0 0 0 2px rgb(255 138 75 / 14%), 0 10px 24px rgb(0 0 0 / 15%);
+}
+
+.hero-keyword {
+  animation: hero-keyword-in 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes hero-keyword-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.process-cyclist-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: process-wheel-spin 800ms linear infinite;
+}
+
+@keyframes process-wheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 3D card perspective & hardware-accelerated surface elevation */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease;
+  will-change: transform;
+}
+
+/* Scroll-triggered reveal animations (compositor properties only) */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1), transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tilt-card {
+    transition: none;
+  }
+  .hero-keyword {
+    animation: none;
+  }
+  .process-cyclist-wheel {
+    animation: none;
+  }
+  .card-hover-highlight,
+  .card-hover-highlight-icon,
+  .card-hover-highlight-title,
+  .card-hover-highlight-dark {
+    transition: none;
+  }
+}
